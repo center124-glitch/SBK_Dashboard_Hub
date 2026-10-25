@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- SBK Dashboard Hub v14 :
-     v14: เพิ่ม HeadCount Online (HeadCount-Online) → 11 ระบบ
+<!-- SBK Dashboard Hub v13 :
      v13: เพิ่ม "Personality รายงาน รปภ." (Security-Personality-Report) แทนที่ Personality รายวัน + รายเดือน (ลบ Daily/Monthly-Personality-Report ออก) → 10 ระบบ; การ์ดใบสุดท้ายที่เหลือโดดเดี่ยวขยายเต็มแถว
      v12: หน้าโลโก้ก่อนเข้าระบบ — ดาว warp เร่งความเร็ว, ไอคอนทุกระบบโคจรรอบโลโก้, ตัวอักษรไหลเข้า, % โหลด, ซูมทะลุออก (ต่อจาก v11)
      v11: เพิ่มแดชบอร์ด "ยอดปรับ รปภ. A-B-C" (Security_Fines_A-B-C) ต่อท้ายรายการ
@@ -272,7 +271,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff
 @keyframes letter{from{opacity:0;transform:translateY(34px) scale(.4) rotate(8deg);filter:blur(10px)}}
 
 /* ===== v13: การ์ดใบสุดท้ายที่โดดเดี่ยวในแถว ขยายเต็มแถว (จำนวนระบบ/ผลกรองเป็นเลขที่หารไม่ลงตัว) ===== */
-@media(min-width:600px){.grid .card:last-child:nth-child(3n+1){grid-column:1/-1}.grid .card:last-child:nth-child(3n+2){grid-column:span 2}}
+@media(min-width:600px){.grid .card:last-child:nth-child(3n+1){grid-column:1/-1}}
 @media(max-width:599px){.grid .card:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 </head>
@@ -395,8 +394,7 @@ const APPS=[
  {n:'ตรวจความปลอดภัยร้านค้า',d:'Tenant Safety & Standards Inspection',u:'Tenant_Safety_Inspection_v2',i:'🏪',a:'#16a34a',b:'#84cc16',c:'ตรวจประเมิน'},
  {n:'อุบัติเหตุ / เหตุการณ์',d:'รายงาน Incident & Accident',u:'Incident-Accident-Dashboard-Report',i:'🚨',a:'#dc2626',b:'#f97316',c:'รปภ.'},
  {n:'Service Audit',d:'วิเคราะห์ผลตรวจประเมินการบริการ บุคลิกภาพ และการสื่อสาร',u:'Security_Service_Audit_Dashboard',i:'🤝',a:'#0d9488',b:'#6366f1',c:'ตรวจประเมิน'},
- {n:'ยอดปรับ รปภ. A-B-C',d:'บันทึกและสรุปยอดปรับ หมวด A / B / C แผนกรักษาความปลอดภัย',u:'Security_Fines_A-B-C',i:'⚖️',a:'#b91c1c',b:'#f59e0b',c:'รปภ.'},
- {n:'HeadCount Online',d:'ระบบนับจำนวนลูกค้าเข้า-ออก ศูนย์การค้าซีคอนบางแค',u:'HeadCount-Online',i:'👥',a:'#0ea5e9',b:'#6366f1',c:'วิเคราะห์'}
+ {n:'ยอดปรับ รปภ. A-B-C',d:'บันทึกและสรุปยอดปรับ หมวด A / B / C แผนกรักษาความปลอดภัย',u:'Security_Fines_A-B-C',i:'⚖️',a:'#b91c1c',b:'#f59e0b',c:'รปภ.'}
 ].map(x=>({...x,url:B+x.u+'/'}));
 const CATS=[...new Set(APPS.map(a=>a.c))];
 const byId=u=>APPS.find(a=>a.u===u);
