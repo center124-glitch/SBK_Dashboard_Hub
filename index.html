@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- SBK Dashboard Hub v15 :
+<!-- SBK Dashboard Hub v18 :
+     v18: เพิ่ม ประเมินทดลองงาน รปภ. (SBK-Guard-Probation) → 14 ระบบ
+     v17: แก้คำเตือน "สร้างไอคอนไม่สำเร็จ … Invalid URL" — ข้ามการสร้าง manifest เมื่อหน้าไม่ได้เปิดจาก http(s)/file (เช่นหน้าตัวอย่าง about:srcdoc)
+     v16: เพิ่ม LPR ตรวจรถเข้าซ้ำ (LPR_Repeat_Analytics) → 13 ระบบ (HeadCount-Online มีอยู่แล้วตั้งแต่ v14)
      v15: เพิ่ม CCTV Map (SBK_CCTV_Map_App, เปิดที่ชั้น 1 ด้วย #f1) → 12 ระบบ; รองรับฟิลด์ h (hash) ในรายการ APPS
      v14: เพิ่ม HeadCount Online (HeadCount-Online) → 11 ระบบ
      v13: เพิ่ม "Personality รายงาน รปภ." (Security-Personality-Report) แทนที่ Personality รายวัน + รายเดือน (ลบ Daily/Monthly-Personality-Report ออก) → 10 ระบบ; การ์ดใบสุดท้ายที่เหลือโดดเดี่ยวขยายเต็มแถว
@@ -275,6 +278,16 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff
 /* ===== v13: การ์ดใบสุดท้ายที่โดดเดี่ยวในแถว ขยายเต็มแถว (จำนวนระบบ/ผลกรองเป็นเลขที่หารไม่ลงตัว) ===== */
 @media(min-width:600px){.grid .card:last-child:nth-child(3n+1){grid-column:1/-1}.grid .card:last-child:nth-child(3n+2){grid-column:span 2}}
 @media(max-width:599px){.grid .card:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== v16: การ์ดแนวนอนบนจอเตี้ย — ข้อความยาวตัดเป็น … (เมื่อเอาเมาส์ชี้จะเห็นข้อความเต็ม) ===== */
+@media(min-width:1024px) and (max-height:880px){
+ .card h3,.card p{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card h3{padding-right:66px}
+}
+@media(min-width:1024px) and (max-height:760px){
+ .card .no{display:none}
+ .card .ic{width:44px;height:44px;font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -398,7 +411,9 @@ const APPS=[
  {n:'Service Audit',d:'วิเคราะห์ผลตรวจประเมินการบริการ บุคลิกภาพ และการสื่อสาร',u:'Security_Service_Audit_Dashboard',i:'🤝',a:'#0d9488',b:'#6366f1',c:'ตรวจประเมิน'},
  {n:'ยอดปรับ รปภ. A-B-C',d:'บันทึกและสรุปยอดปรับ หมวด A / B / C แผนกรักษาความปลอดภัย',u:'Security_Fines_A-B-C',i:'⚖️',a:'#b91c1c',b:'#f59e0b',c:'รปภ.'},
  {n:'HeadCount Online',d:'ระบบนับจำนวนลูกค้าเข้า-ออก ศูนย์การค้าซีคอนบางแค',u:'HeadCount-Online',i:'👥',a:'#0ea5e9',b:'#6366f1',c:'วิเคราะห์'},
- {n:'CCTV Map',d:'แผนผังตำแหน่งกล้อง CCTV ทุกชั้น พร้อมทะเบียน IP',u:'SBK_CCTV_Map_App',h:'#f1',i:'📹',a:'#1e293b',b:'#64748b',c:'รปภ.'}
+ {n:'CCTV Map',d:'แผนผังตำแหน่งกล้อง CCTV ทุกชั้น พร้อมทะเบียน IP',u:'SBK_CCTV_Map_App',h:'#f1',i:'📹',a:'#1e293b',b:'#64748b',c:'รปภ.'},
+ {n:'LPR ตรวจรถเข้าซ้ำ',d:'ตรวจหาทะเบียนรถยนต์เข้าใช้บริการซ้ำ ศูนย์การค้าซีคอนบางแค',u:'LPR_Repeat_Analytics',i:'🔁',a:'#059669',b:'#22d3ee',c:'วิเคราะห์'},
+ {n:'ประเมินทดลองงาน รปภ.',d:'ประเมินผลการทดลองงานพนักงานรักษาความปลอดภัย พร้อมแดชบอร์ดและรายงาน A4',u:'SBK-Guard-Probation',i:'📝',a:'#581c87',b:'#db2777',c:'รปภ.'}
 ].map(x=>({...x,url:B+x.u+'/'+(x.h||'')}));
 const CATS=[...new Set(APPS.map(a=>a.c))];
 const byId=u=>APPS.find(a=>a.u===u);
@@ -437,7 +452,7 @@ function render(){
   APPS.forEach((a,i)=>{
     if(cat!=='ทั้งหมด'&&a.c!==cat)return;
     if(k&&!(a.n+' '+a.d+' '+a.c).toLowerCase().includes(k))return;
-    const b=document.createElement('button');b.className='card';b.type='button';
+    const b=document.createElement('button');b.className='card';b.title=a.n+' — '+a.d;b.type='button';
     b.style.cssText=`--c1:${a.a};--c2:${a.b};animation-delay:${n*70}ms`;
     b.setAttribute('aria-label','เปิด '+a.n);
     b.innerHTML=`<span class="tag">${esc(a.c)}</span><div class="ic" aria-hidden="true">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="no" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="go2" aria-hidden="true">เปิดระบบ →</span>`;
@@ -709,8 +724,11 @@ function makeIcons(cfg){
    $('#touch').href=touch180;
    const png=document.createElement('link');png.rel='icon';png.type='image/png';png.sizes='192x192';png.href=any192;document.head.appendChild(png); // สำรองให้เบราว์เซอร์ที่ไม่รองรับ favicon แบบ SVG
    const start=location.href.split('#')[0];
+   // manifest ใช้ได้เฉพาะหน้าที่เปิดจาก http(s):// หรือ file:// — หน้าตัวอย่าง/แหล่งฝัง (about:srcdoc, blob:, data:) ไม่มี URL ฐาน จึงข้ามส่วนนี้ (ไอคอน favicon/touch ตั้งไว้ให้แล้วข้างบน)
+   if(!/^(https?|file):/i.test(start))return;
+   let scope=null;try{scope=new URL('./',start).href}catch(e){}
    const m={name:cfg.name,short_name:cfg.short,description:cfg.desc,display:'standalone',orientation:'any',background_color:cfg.bg,theme_color:cfg.theme,lang:'th',
-    start_url:start,scope:new URL('./',start).href,
+    start_url:start,...(scope?{scope}:{}),
     icons:[{src:any192,sizes:'192x192',type:'image/png',purpose:'any'},{src:any512,sizes:'512x512',type:'image/png',purpose:'any'},{src:mask512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
    const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
   }).catch(e=>console.warn('สร้างไอคอนไม่สำเร็จ (ไม่กระทบการใช้งาน)',e));
