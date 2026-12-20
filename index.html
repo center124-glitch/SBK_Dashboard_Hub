@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- SBK Dashboard Hub v18 :
+<!-- SBK Dashboard Hub v19 :
+     v19: แก้การ์ดถูกตัดเมื่อมีหลายระบบบนจอสูง — เลือกแนวตั้ง/แนวนอนตามความสูงการ์ดจริง (fitCards)
      v18: เพิ่ม ประเมินทดลองงาน รปภ. (SBK-Guard-Probation) → 14 ระบบ
      v17: แก้คำเตือน "สร้างไอคอนไม่สำเร็จ … Invalid URL" — ข้ามการสร้าง manifest เมื่อหน้าไม่ได้เปิดจาก http(s)/file (เช่นหน้าตัวอย่าง about:srcdoc)
      v16: เพิ่ม LPR ตรวจรถเข้าซ้ำ (LPR_Repeat_Analytics) → 13 ระบบ (HeadCount-Online มีอยู่แล้วตั้งแต่ v14)
@@ -239,16 +240,6 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff
   .grid.fit{flex:1 1 0;min-height:362px;max-height:860px;grid-auto-rows:minmax(0,1fr)}
   .card{min-height:150px}.grid.fit .card{min-height:0}
 }
-@media(min-width:1024px) and (max-height:880px){
-  header .logo{width:38px;height:38px}.ttl small{display:none}
-  .card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic h" "ic p";column-gap:16px;align-content:center;align-items:center;padding:10px 18px!important}
-  .card .ic{grid-area:ic;margin:0;width:56px;height:56px;font-size:30px}
-  .card h3{grid-area:h;align-self:end;font-size:18px}
-  .card p{grid-area:p;align-self:start;display:block}
-  .card .no{font-size:44px;bottom:4px}
-  .card .tag{top:8px;right:12px;font-size:10px}
-  .card .go2{display:none!important}
-}
 @media(max-height:480px) and (orientation:landscape){header{padding:6px 14px}header .logo{width:34px;height:34px}.ttl small{display:none}.clock .t{font-size:16px}.grid{grid-template-columns:repeat(4,1fr)}.card{min-height:110px;padding:10px}.card .ic{width:38px;height:38px;font-size:21px;margin-bottom:6px}.card h3{font-size:14px}.card p{display:none}
   .full .logo{width:70px}.brand{margin-top:8px;font-size:22px}.dt{margin-top:8px;padding:6px 18px}.dt .t{font-size:28px}.ring,.sub{display:none}.bar{margin-top:10px}.hero{display:none}}
 @media(hover:none){.card:hover{transform:none}}
@@ -280,13 +271,24 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff
 @media(max-width:599px){.grid .card:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* ===== v16: การ์ดแนวนอนบนจอเตี้ย — ข้อความยาวตัดเป็น … (เมื่อเอาเมาส์ชี้จะเห็นข้อความเต็ม) ===== */
-@media(min-width:1024px) and (max-height:880px){
- .card h3,.card p{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .card h3{padding-right:66px}
-}
-@media(min-width:1024px) and (max-height:760px){
- .card .no{display:none}
- .card .ic{width:44px;height:44px;font-size:24px}
+
+/* ===== v19: โหมดการ์ดกะทัดรัดตัดสินจาก "ความสูงการ์ดจริง" (JS fitCards) ไม่ใช่ความสูงหน้าจอ — แก้การ์ดถูกตัดเมื่อมี 14 ระบบ ===== */
+@media(min-width:1024px) and (max-height:880px){header .logo{width:38px;height:38px}.ttl small{display:none}}
+@media(min-width:1024px){
+ .grid.compact .card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ic h" "ic p";column-gap:16px;align-content:center;align-items:center;padding:10px 18px!important}
+ .grid.compact .card .ic{grid-area:ic;margin:0;width:56px;height:56px;font-size:30px}
+ .grid.compact .card h3{grid-area:h;align-self:end;font-size:18px;padding-right:66px}
+ .grid.compact .card p{grid-area:p;align-self:start;display:block}
+ .grid.compact .card h3,.grid.compact .card p{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .grid.compact .card .no{font-size:44px;bottom:4px}
+ .grid.compact .card .tag{top:8px;right:12px;font-size:10px}
+ .grid.compact .card .go2{display:none!important}
+ .grid.tight .card .no{display:none}
+ .grid.tight .card .ic{width:44px;height:44px;font-size:24px}
+ .grid.tiny .card{padding:6px 14px!important}
+ .grid.tiny .card .ic{width:34px;height:34px;font-size:18px;border-radius:10px}
+ .grid.tiny .card p{display:none}
+ .grid.tiny .card h3{align-self:center;font-size:16px}
 }
 </style>
 </head>
@@ -413,7 +415,7 @@ const APPS=[
  {n:'HeadCount Online',d:'ระบบนับจำนวนลูกค้าเข้า-ออก ศูนย์การค้าซีคอนบางแค',u:'HeadCount-Online',i:'👥',a:'#0ea5e9',b:'#6366f1',c:'วิเคราะห์'},
  {n:'CCTV Map',d:'แผนผังตำแหน่งกล้อง CCTV ทุกชั้น พร้อมทะเบียน IP',u:'SBK_CCTV_Map_App',h:'#f1',i:'📹',a:'#1e293b',b:'#64748b',c:'รปภ.'},
  {n:'LPR ตรวจรถเข้าซ้ำ',d:'ตรวจหาทะเบียนรถยนต์เข้าใช้บริการซ้ำ ศูนย์การค้าซีคอนบางแค',u:'LPR_Repeat_Analytics',i:'🔁',a:'#059669',b:'#22d3ee',c:'วิเคราะห์'},
- {n:'ประเมินทดลองงาน รปภ.',d:'ประเมินผลการทดลองงานพนักงานรักษาความปลอดภัย พร้อมแดชบอร์ดและรายงาน A4',u:'SBK-Guard-Probation',i:'📝',a:'#581c87',b:'#db2777',c:'รปภ.'}
+ {n:'ประเมินทดลองงาน รปภ.',d:'ประเมินผลการทดลองงานพนักงานรักษาความปลอดภัย พร้อมแดชบอร์ดและรายงาน A4',u:'SBK-Guard-Probation',i:'📝',a:'#4c1d95',b:'#7c3aed',c:'ตรวจประเมิน'}
 ].map(x=>({...x,url:B+x.u+'/'+(x.h||'')}));
 const CATS=[...new Set(APPS.map(a=>a.c))];
 const byId=u=>APPS.find(a=>a.u===u);
@@ -463,6 +465,7 @@ function render(){
     g.appendChild(b);n++;
   });
   g.classList.toggle('fit',n===APPS.length&&n>6); // ยืดการ์ดเต็มจอเฉพาะตอนแสดงครบ
+  fitCards();
   $('#empty').hidden=n>0;
 }
 function chips(){
@@ -768,6 +771,18 @@ function makeIcon(){makeIcons({sym:'lg',name:'SBK Dashboard Hub',short:'SBK Dash
     })();
   }catch(e){console.warn('เอฟเฟกต์ดาวใช้ไม่ได้บนเครื่องนี้',e)}
 })();
+
+/* ===== 13b. เลือกรูปแบบการ์ดตามความสูงจริง: สูงพอ=แนวตั้ง, เตี้ย=แนวนอน(compact), เตี้ยมาก=ลดไอคอน(tight), เตี้ยสุด=เหลือชื่อ(tiny) ===== */
+function fitCards(){
+  const g=document.getElementById('grid'),c=g&&g.firstElementChild;
+  if(!c)return;
+  const on=g.classList.contains('fit')&&matchMedia('(min-width:1024px)').matches;
+  if(!on){g.classList.remove('compact','tight','tiny');return}
+  const h=c.getBoundingClientRect().height;
+  g.classList.toggle('compact',h<176);g.classList.toggle('tight',h<100);g.classList.toggle('tiny',h<64);
+}
+addEventListener('resize',fitCards);
+if(window.ResizeObserver)new ResizeObserver(fitCards).observe(document.getElementById('grid'));
 
 /* ===== 14. เริ่มทำงาน ===== */
 function init(){
